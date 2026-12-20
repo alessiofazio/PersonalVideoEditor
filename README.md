@@ -4,13 +4,13 @@
 
 **Montaggio video locale, dal primo taglio all'MP4.** Sincronizza le clip con la musica, anima le parole e applica effetti in una timeline JSON modificabile. L'export Remotion produce video **9:16 o 16:9 in 1080p**, con una bozza a metà risoluzione e sei fotogrammi di controllo.
 
-**[Scarica il codice ZIP](https://github.com/alessiofazio/EditorVideo/archive/refs/heads/main.zip)** · **[Installazione](#installazione-riproducibile-su-windows)** · **[Modelli](#modelli-di-trascrizione)** · **[Primo montaggio](#primo-montaggio)**
+**[Release](https://github.com/alessiofazio/PersonalVideoEditor/releases)** · **[Scarica il codice ZIP](https://github.com/alessiofazio/PersonalVideoEditor/archive/refs/heads/main.zip)** · **[Installazione](#installazione-riproducibile-su-windows)** · **[Modelli](#modelli-di-trascrizione)** · **[Primo montaggio](#primo-montaggio)**
 
-Il repository è privato. Accedi a GitHub con un account autorizzato per il download. Lo ZIP contiene il progetto da configurare sul tuo PC. Per ricevere gli aggiornamenti via Git, clona il repository seguendo le [opzioni di download di GitHub](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives).
+Ogni release include un archivio del sorgente alla versione del tag. Lo ZIP di `main` contiene invece lo stato più recente del progetto. Per ricevere gli aggiornamenti via Git, clona il repository seguendo le [opzioni di download di GitHub](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives).
 
 ```bash
-git clone https://github.com/alessiofazio/EditorVideo.git
-cd EditorVideo
+git clone https://github.com/alessiofazio/PersonalVideoEditor.git
+cd PersonalVideoEditor
 ```
 
 ## Dove gira
