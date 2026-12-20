@@ -1,0 +1,377 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal Video Editor · timeline v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "width",
+    "height",
+    "fps",
+    "durationInFrames",
+    "clips",
+    "captions",
+    "titles",
+    "music",
+    "beatFrames",
+    "style",
+    "export"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "width": {
+      "enum": [
+        1080,
+        1920
+      ]
+    },
+    "height": {
+      "enum": [
+        1080,
+        1920
+      ]
+    },
+    "fps": {
+      "enum": [
+        24,
+        25,
+        30,
+        50,
+        60
+      ]
+    },
+    "durationInFrames": {
+      "type": "integer",
+      "minimum": 6
+    },
+    "clips": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/clip"},
+      "minItems": 1
+    },
+    "captions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/caption"}
+    },
+    "titles": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"$ref": "#/$defs/word"},
+          {"$ref": "#/$defs/hero"}
+        ]
+      }
+    },
+    "music": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "src",
+            "volume"
+          ],
+          "properties": {
+            "src": {
+              "type": "string",
+              "pattern": "^assets/audio/[^\\\\:?#%]+$"
+            },
+            "volume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      ]
+    },
+    "beatFrames": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/frame"},
+      "uniqueItems": true
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sans",
+        "script",
+        "foreground",
+        "accent",
+        "background",
+        "gradient",
+        "safe"
+      ],
+      "properties": {
+        "sans": {
+          "type": "string",
+          "pattern": "^assets/fonts/[^\\\\:?#%]+\\.(ttf|otf|TTF|OTF)$"
+        },
+        "script": {
+          "type": "string",
+          "pattern": "^assets/fonts/[^\\\\:?#%]+\\.(ttf|otf|TTF|OTF)$"
+        },
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[a-fA-F0-9]{6}$"
+        },
+        "gradient": {
+          "type": "boolean"
+        },
+        "caption": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["y", "size"],
+          "properties": {
+            "y": {"type": "number", "minimum": 0.15, "maximum": 0.85},
+            "size": {"type": "number", "minimum": 0.025, "maximum": 0.15}
+          }
+        },
+        "safe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "top",
+            "bottom"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.25
+            },
+            "top": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.3
+            },
+            "bottom": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.35
+            }
+          }
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codec",
+        "audioCodec",
+        "crf"
+      ],
+      "properties": {
+        "codec": {
+          "const": "h264"
+        },
+        "audioCodec": {
+          "const": "aac"
+        },
+        "crf": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 51
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "width": {
+          "const": 1080
+        },
+        "height": {
+          "const": 1920
+        }
+      }
+    },
+    {
+      "properties": {
+        "width": {
+          "const": 1920
+        },
+        "height": {
+          "const": 1080
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "frame": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "startFrame",
+        "durationInFrames",
+        "trimBefore",
+        "volume",
+        "flash",
+        "transition"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^work/normalized/[a-zA-Z0-9_-]+\\.mp4$"
+        },
+        "startFrame": {"$ref": "#/$defs/frame"},
+        "durationInFrames": {"$ref": "#/$defs/positive"},
+        "trimBefore": {"$ref": "#/$defs/frame"},
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "flash": {
+          "type": "boolean"
+        },
+        "look": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lighting"],
+          "properties": {
+            "lighting": {"enum": ["cool", "blue", "red-blue"]},
+            "motion": {"enum": ["push", "pulse"]},
+            "impact": {"enum": ["rgb", "negative"]},
+            "matte": {"type": "number", "minimum": 0, "maximum": 0.23}
+          }
+        },
+        "transition": {
+          "enum": [
+            "cut",
+            "fade"
+          ]
+        }
+      }
+    },
+    "caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "startMs",
+        "endMs",
+        "timestampMs",
+        "confidence"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "startMs": {"$ref": "#/$defs/frame"},
+        "endMs": {"$ref": "#/$defs/positive"},
+        "timestampMs": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {"$ref": "#/$defs/frame"}
+          ]
+        },
+        "confidence": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        }
+      }
+    },
+    "word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "startFrame",
+        "durationInFrames",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "word"
+        },
+        "startFrame": {"$ref": "#/$defs/frame"},
+        "durationInFrames": {"$ref": "#/$defs/positive"},
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "startFrame",
+        "durationInFrames",
+        "text",
+        "before",
+        "after",
+        "dark"
+      ],
+      "properties": {
+        "type": {
+          "const": "hero"
+        },
+        "startFrame": {"$ref": "#/$defs/frame"},
+        "durationInFrames": {"$ref": "#/$defs/positive"},
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "before": {
+          "type": "string"
+        },
+        "after": {
+          "type": "string"
+        },
+        "dark": {
+          "type": "boolean"
+        },
+        "align": {
+          "enum": ["left", "center", "right"]
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 0.35
+        }
+      }
+    }
+  }
+}

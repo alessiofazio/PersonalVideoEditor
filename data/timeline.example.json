@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationInFrames": 150,
+  "clips": [
+    {
+      "src": "work/normalized/clip-0001.mp4",
+      "startFrame": 0,
+      "trimBefore": 0,
+      "durationInFrames": 90,
+      "volume": 1,
+      "flash": false,
+      "transition": "cut"
+    },
+    {
+      "src": "work/normalized/clip-0002.mp4",
+      "startFrame": 90,
+      "trimBefore": 0,
+      "durationInFrames": 60,
+      "volume": 1,
+      "flash": true,
+      "transition": "fade"
+    }
+  ],
+  "captions": [
+    {
+      "text": "Ogni",
+      "startMs": 150,
+      "endMs": 520,
+      "timestampMs": 335,
+      "confidence": 0.97
+    },
+    {
+      "text": " istante",
+      "startMs": 520,
+      "endMs": 1000,
+      "timestampMs": 760,
+      "confidence": 0.95
+    },
+    {
+      "text": " conta.",
+      "startMs": 1000,
+      "endMs": 1520,
+      "timestampMs": 1260,
+      "confidence": 0.99
+    }
+  ],
+  "titles": [
+    {
+      "type": "word",
+      "startFrame": 5,
+      "durationInFrames": 35,
+      "text": "ORA"
+    },
+    {
+      "type": "hero",
+      "startFrame": 94,
+      "durationInFrames": 54,
+      "text": "Tempo",
+      "before": "IL NOSTRO",
+      "after": "È QUI",
+      "dark": true
+    }
+  ],
+  "music": {
+    "src": "assets/audio/musica.wav",
+    "volume": 0.18
+  },
+  "beatFrames": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135
+  ],
+  "style": {
+    "sans": "assets/fonts/Sans.ttf",
+    "script": "assets/fonts/Script.ttf",
+    "foreground": "#FFF9EF",
+    "accent": "#FB985D",
+    "background": "#101117",
+    "gradient": true,
+    "safe": {
+      "x": 0.1,
+      "top": 0.12,
+      "bottom": 0.2
+    }
+  },
+  "export": {
+    "codec": "h264",
+    "audioCodec": "aac",
+    "crf": 17
+  }
+}

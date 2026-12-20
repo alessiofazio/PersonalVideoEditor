@@ -1,0 +1,34 @@
+{
+  "name": "personal-video-editor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "edit": "node scripts/editor.mjs",
+    "probe": "node scripts/editor.mjs probe",
+    "analyze": "node scripts/editor.mjs analyze",
+    "assemble": "node scripts/editor.mjs assemble",
+    "validate": "node scripts/editor.mjs validate",
+    "studio": "node scripts/editor.mjs studio",
+    "draft": "node scripts/editor.mjs draft",
+    "final": "node scripts/editor.mjs final",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/editor.mjs smoke",
+    "test": "node scripts/editor.mjs test"
+  },
+  "dependencies": {
+    "@remotion/captions": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/effects": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/layout-utils": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3"
+  }
+}

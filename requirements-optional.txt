@@ -1,0 +1,3 @@
+# Installare solo gli extra necessari, preferibilmente in ambienti separati.
+whisperx>=3.3,<4
+auto-editor>=26.0
