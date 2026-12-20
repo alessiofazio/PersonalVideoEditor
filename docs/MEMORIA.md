@@ -2,7 +2,13 @@
 
 Ultimo aggiornamento del progetto: 2026-12-20.
 
-Leggi questa pagina all'inizio di una sessione. Per un nuovo montaggio raccogli prima il [brief](BRIEF-MONTAGGIO.md) e segui la [skill edit-video](../.agents/skills/edit-video/SKILL.md).
+Leggi questa pagina all'inizio di una sessione. Prima di iniziare un montaggio, controlla il PC con la [verifica dell'ambiente](../README.md#verifica-dellambiente). Poi raccogli il [brief](BRIEF-MONTAGGIO.md) e segui la [skill edit-video](../.agents/skills/edit-video/SKILL.md).
+
+## Controllo obbligatorio prima del lavoro video
+
+1. Verifica le versioni realmente in uso sul PC. Controlla Git, Node.js, npm e npx, Python e pip nella `.venv`, FFmpeg e ffprobe, pacchetti Python e npm, skill locali e disponibilità di GPU e CUDA. `uv` e CUDA sono facoltativi per il flusso CPU. Verifica gli extra e i modelli solo quando servono al montaggio richiesto.
+2. Se manca un prerequisito, segnala cosa manca. Ripristina in autonomia i pacchetti locali compatibili quando hai già l'autorizzazione, usando i file di dipendenze del progetto. Per installazioni di sistema, cambi di versione globali o permessi elevati, usa le autorizzazioni già concesse se coprono l'operazione. Altrimenti chiedi il permesso indicando componente, motivo e portata della modifica.
+3. Riprova il comando che mancava e riesegui i controlli pertinenti dopo il ripristino. Usa `npm run smoke` quando cambia l'ambiente o quando ti serve verificare un nuovo checkout. Aggiorna lo stato operativo qui sotto solo con versioni e risultati effettivamente verificati.
 
 ## Preferenze da portare ai prossimi montaggi
 
@@ -13,7 +19,7 @@ Leggi questa pagina all'inizio di una sessione. Per un nuovo montaggio raccogli 
 
 ## Stato operativo
 
-- Ambiente verificato su Windows con Python 3.11 in `.venv/`, FFmpeg e ffprobe 9.1 dal sistema, Remotion 4.0.550 e Chromium di Remotion. faster-whisper usa la CPU in int8. WhisperX e auto-editor sono facoltativi.
+- Ambiente verificato su Windows con Git 2.44.0, Node.js 22.14.0, npm/npx 10.9.2, Python 3.11.9 e pip 26.3.1 in `.venv/`, FFmpeg e ffprobe 9.1 e Remotion 4.0.550. GPU Intel Graphics senza CUDA rilevata. faster-whisper 1.2.1 usa la CPU in int8. `uv`, WhisperX e auto-editor sono facoltativi.
 - Il montaggio si legge da `data/timeline.json`. Le riprese, la musica, le trascrizioni, le timeline reali e gli output restano locali. Il repository contiene un esempio con percorsi dimostrativi.
 - La timeline supporta caption a parola, titoli in corsivo, flash, correzione colore, luci blu o rosse e blu, avvicinamenti, separazione cromatica e un fotogramma in negativo. Per i campi consulta [README](../README.md) e [schema](../schemas/timeline.schema.json).
 - Primo montaggio verificato: 16:9, 8,16 s a 25 fps, quattro accenti tipografici, tagli sincronizzati alla musica e solo il brano in uscita. Verificati bozza, sei PNG e finale H.264/AAC a 1080p. Formato, durata, musica ed effetti erano scelte di quel montaggio.

@@ -1,8 +1,53 @@
 # Personal Video Editor
 
-Orchestratore locale per montare video verticali e orizzontali. Python prepara i media e i tempi. Remotion legge soltanto [il contratto della timeline](schemas/timeline.schema.json) e gli asset selezionati. Il montaggio resta modificabile in `data/timeline.json`.
+![Personal Video Editor. Fotogrammi cinematografici e una forma d'onda su fondo scuro.](docs/cover.webp)
+
+**Montaggio video locale, dal primo taglio all'MP4.** Sincronizza le clip con la musica, anima le parole e applica effetti in una timeline JSON modificabile. L'export Remotion produce video **9:16 o 16:9 in 1080p**, con una bozza a metà risoluzione e sei fotogrammi di controllo.
+
+**[Scarica il codice ZIP](https://github.com/alessiofazio/EditorVideo/archive/refs/heads/main.zip)** · **[Installazione](#installazione-riproducibile-su-windows)** · **[Modelli](#modelli-di-trascrizione)** · **[Primo montaggio](#primo-montaggio)**
+
+Il repository è privato. Accedi a GitHub con un account autorizzato per il download. Lo ZIP contiene il progetto da configurare sul tuo PC. Per ricevere gli aggiornamenti via Git, clona il repository seguendo le [opzioni di download di GitHub](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives).
+
+```bash
+git clone https://github.com/alessiofazio/EditorVideo.git
+cd EditorVideo
+```
+
+## Dove gira
+
+| Sistema | Stato |
+| --- | --- |
+| **Windows x64** | Flusso completo verificato con Python 3.11, Node.js 22, FFmpeg 9.1, Remotion 4.0.550 e GPU Intel Graphics. |
+| **macOS** | Il launcher prevede `.venv/bin/python`. Verifica su macOS 15+ con le dipendenze installate e lo smoke test. Il flusso completo è stato verificato su Windows. |
+| **Linux** | Il launcher prevede `.venv/bin/python`. Usa un sistema compatibile con Chrome Headless Shell, per esempio Ubuntu 22.04+ con le librerie richieste. Il flusso completo è stato verificato su Windows. |
+
+Il rendering usa il browser headless di Remotion. Consulta i [requisiti ufficiali di Remotion](https://www.remotion.dev/docs#system-requirements) e le [dipendenze Linux del browser](https://www.remotion.dev/docs/docker) per l'ambiente scelto. GitHub ospita codice e documentazione. L'analisi e il rendering avvengono sul PC che esegue il progetto.
+
+## Modelli di trascrizione
+
+Il progetto usa **faster-whisper** sulla **CPU in int8**, con timestamp per parola. Il modello predefinito è **`small`**. Puoi scegliere italiano, inglese o rilevamento automatico. I modelli disponibili nel comando `analyze` sono multilingue. Per i requisiti del motore consulta [faster-whisper](https://github.com/SYSTRAN/faster-whisper#requirements).
+
+| Flag `--model` | Quando usarlo |
+| --- | --- |
+| `tiny` o `base` | Prove veloci o macchine con risorse limitate. |
+| `small` | Prima scelta per l'analisi quotidiana. |
+| `medium` o `large-v3` | Tentativo di migliorare le trascrizioni difficili, con più tempo e memoria. |
+
+Il modello selezionato viene scaricato al primo utilizzo in `work/models/whisper/`. Per l'allineamento facoltativo usa `--align whisperx` dopo aver installato l'extra. Per montaggi che non richiedono trascrizione puoi passare `--no-transcript`.
 
 La [memoria del progetto](docs/MEMORIA.md) conserva preferenze e stato operativo fra le sessioni. Prima di iniziare un nuovo video usa il [brief di montaggio](docs/BRIEF-MONTAGGIO.md). Al termine aggiorna la memoria con le decisioni riutilizzabili e i controlli superati.
+
+## Verifica dell'ambiente
+
+Prima di ogni montaggio controlla la macchina e confronta le versioni con il [lockfile npm](package-lock.json) e le [dipendenze Python](requirements.txt). Su Windows usa `.\.venv\Scripts\python.exe` per verificare Python e pip. Su macOS o Linux usa `./.venv/bin/python`.
+
+| Controllo | Comandi o criterio |
+| --- | --- |
+| Strumenti di base | `git --version`, `node --version`, `npm --version`, `npx --version`, `ffmpeg -version`, `ffprobe -version` |
+| Dipendenze progetto | `npm ls --depth=0`, `python --version` e `python -m pip check` dalla `.venv`. Per import, schema e build usa `npm run smoke`. |
+| Skill e risorse opzionali | Verifica `.agents/skills/` e gli extra richiesti. Rileva GPU e CUDA se pertinenti. `uv` e CUDA sono facoltativi per il flusso base. |
+
+Se manca una dipendenza locale, ripristinala dai file di versione del progetto quando l'installazione è già autorizzata. Se serve un'installazione di sistema o un intervento con permessi elevati, verifica l'autorizzazione esistente e chiedi il permesso quando serve. Ricontrolla lo strumento dopo la correzione.
 
 ## Primo montaggio
 
@@ -87,6 +132,15 @@ npm test
 ```
 
 Il launcher npm seleziona `.venv/Scripts/python.exe` su Windows e `.venv/bin/python` sugli altri sistemi. `npm run edit -- analyze --help` elenca le opzioni. Lo smoke test esegue import, `pip check`, controllo dei binari, validazione dell'esempio, typecheck e bundle temporaneo. I test usano media sintetici temporanei e verificano entrambe le proporzioni, i tempi, la LUT, le scene, il QC e il rifiuto di esportazioni non approvate. Non scaricano modelli vocali.
+
+Su macOS e Linux, dopo aver installato Git, Node.js, FFmpeg, ffprobe e Python 3.11 con il gestore del sistema, crea l'ambiente così. Installa anche le librerie del browser richieste dalla tua distribuzione.
+
+```bash
+python3.11 -m venv .venv
+./.venv/bin/python -m pip install -r requirements.txt
+npm ci
+npm run smoke
+```
 
 La skill [edit-video](.agents/skills/edit-video/SKILL.md) coordina il lavoro di Codex. [skills-lock.json](skills-lock.json) registra i riferimenti ufficiali per `remotion-best-practices`, `remotion-markup`, `remotion-captions`, `remotion-render` e `remotion-docs`. Le copie installate restano locali. Rivedi le istruzioni di terzi prima di applicarle. Evita chiavi nel codice, installazioni di elementi esterni non verificati e upload dei materiali.
 
