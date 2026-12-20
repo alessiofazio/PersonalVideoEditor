@@ -4,7 +4,7 @@
 
 **Montaggio video locale, dal primo taglio all'MP4.** Sincronizza le clip con la musica, anima le parole e applica effetti in una timeline JSON modificabile. L'export Remotion produce video **9:16 o 16:9 in 1080p**, con una bozza a metà risoluzione e sei fotogrammi di controllo.
 
-**[Release](https://github.com/alessiofazio/PersonalVideoEditor/releases)** · **[Scarica il codice ZIP](https://github.com/alessiofazio/PersonalVideoEditor/archive/refs/heads/main.zip)** · **[Installazione](#installazione-riproducibile-su-windows)** · **[Modelli](#modelli-di-trascrizione)** · **[Primo montaggio](#primo-montaggio)**
+**[Release](https://github.com/alessiofazio/PersonalVideoEditor/releases)** · **[Scarica il codice ZIP](https://github.com/alessiofazio/PersonalVideoEditor/archive/refs/heads/main.zip)** · **[Installazione](#installazione-riproducibile-su-windows)** · **[Modelli](#modelli-di-trascrizione)** · **[Licenza MIT](LICENSE)**
 
 Ogni release include un archivio del sorgente alla versione del tag. Lo ZIP di `main` contiene invece lo stato più recente del progetto. Per ricevere gli aggiornamenti via Git, clona il repository seguendo le [opzioni di download di GitHub](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives).
 
@@ -162,6 +162,8 @@ La skill [edit-video](.agents/skills/edit-video/SKILL.md) coordina il lavoro di 
 | [PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | Rilevamento dei cambi scena |
 | [librosa](https://github.com/librosa/librosa) | BPM, onset e griglia dei beat |
 | [auto-editor](https://github.com/WyattBlue/auto-editor) | Rimozione opzionale dei silenzi |
+
+**Licenza del progetto.** Il codice originale di Personal Video Editor è distribuito con la [licenza MIT](LICENSE). Le dipendenze, le skill di terzi e i materiali importati mantengono le proprie licenze.
 
 **Licenza Remotion.** La [FAQ ufficiale](https://www.remotion.dev/docs/license/faq) prevede l'uso gratuito per persone fisiche, anche commerciale, e per team e organizzazioni fino a tre persone. Prima di un impiego aziendale verifica i [termini applicabili](https://www.remotion.dev/docs/license) e l'eventuale necessità di una [Company License](https://www.remotion.dev/license). Verifica separatamente le licenze di media, musica, LUT, modelli e font.
 

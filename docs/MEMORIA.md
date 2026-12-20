@@ -22,6 +22,7 @@ Leggi questa pagina all'inizio di una sessione. Prima di iniziare un montaggio, 
 - Ambiente verificato su Windows con Git 2.44.0, Node.js 22.14.0, npm/npx 10.9.2, Python 3.11.9 e pip 26.3.1 in `.venv/`, FFmpeg e ffprobe 9.1 e Remotion 4.0.550. GPU Intel Graphics senza CUDA rilevata. faster-whisper 1.2.1 usa la CPU in int8. `uv`, WhisperX e auto-editor sono facoltativi.
 - Il montaggio si legge da `data/timeline.json`. Le riprese, la musica, le trascrizioni, le timeline reali e gli output restano locali. Il repository contiene un esempio con percorsi dimostrativi.
 - La timeline supporta caption a parola, titoli in corsivo, flash, correzione colore, luci blu o rosse e blu, avvicinamenti, separazione cromatica e un fotogramma in negativo. Per i campi consulta [README](../README.md) e [schema](../schemas/timeline.schema.json).
+- Il codice originale è distribuito con [licenza MIT](../LICENSE). Per i commit del progetto usa l'indirizzo `noreply` fornito da GitHub e mantieni le informazioni personali fuori dai file versionati.
 - Primo montaggio verificato: 16:9, 8,16 s a 25 fps, quattro accenti tipografici, tagli sincronizzati alla musica e solo il brano in uscita. Verificati bozza, sei PNG e finale H.264/AAC a 1080p. Formato, durata, musica ed effetti erano scelte di quel montaggio.
 
 ## Come mantenerla aggiornata
